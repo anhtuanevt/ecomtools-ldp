@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../layouts/BaseHead.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <BaseHead
+    title="Blog | Ecom Tools Pro"
+    description="Hướng dẫn tools ecommerce, dropshipping, và digital marketing."
+  />
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #08080F;
+      color: #F1F0FF;
+      line-height: 1.6;
+    }
+    .blog-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(8,8,15,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .blog-nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: #F1F0FF;
+      font-weight: 700; font-size: 0.95rem;
+    }
+    .blog-nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .nav-cta {
+      background: linear-gradient(135deg,#7C3AED,#EC4899);
+      color: #fff; padding: 8px 18px; border-radius: 8px;
+      font-weight: 700; font-size: 0.82rem; text-decoration: none;
+    }
+    .wrap {
+      max-width: 720px; margin: 0 auto; padding: 104px 24px 80px;
+    }
+    h1 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+    .sub { color: #9CA3AF; margin-bottom: 48px; font-size: 0.95rem; }
+    .post-list { display: flex; flex-direction: column; gap: 16px; }
+    .post-card {
+      background: #111120;
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 14px; padding: 24px;
+      text-decoration: none; display: block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .post-card:hover {
+      border-color: rgba(124,58,237,0.6);
+      transform: translateY(-2px);
+    }
+    .post-date { font-size: 0.78rem; color: #6B7280; margin-bottom: 8px; }
+    .post-title { font-size: 1.1rem; font-weight: 700; color: #F1F0FF; margin-bottom: 6px; }
+    .post-desc { font-size: 0.88rem; color: #9CA3AF; }
+    @media (max-width: 768px) {
+      .wrap { padding: 80px 16px 60px; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="blog-nav">
+  <a href="/" class="blog-nav-logo">
+    <img src="/logo.png" alt="Ecom Tools Pro">
+    <span>Ecom Tools Pro</span>
+  </a>
+  <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="nav-cta">
+    Get Access →
+  </a>
+</nav>
+
+<div class="wrap">
+  <h1>Blog</h1>
+  <p class="sub">Tips &amp; tools cho ecommerce dropshippers</p>
+  <div class="post-list">
+    {posts.map(post => (
+      <a href={`/blog/${post.id.replace(/\.md$/, '')}`} class="post-card">
+        <p class="post-date">{post.data.pubDate.toLocaleDateString('vi-VN')}</p>
+        <p class="post-title">{post.data.title}</p>
+        <p class="post-desc">{post.data.description}</p>
+      </a>
+    ))}
+  </div>
+</div>
+
+</body>
+</html>
