@@ -1,0 +1,205 @@
+---
+import BaseHead from './BaseHead.astro';
+import StickyCTA from '../components/StickyCTA.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+}
+const { title, description, pubDate, updatedDate } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('vi-VN', {
+  year: 'numeric', month: 'long', day: 'numeric',
+});
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <BaseHead title={`${title} | Ecom Tools Pro Blog`} description={description} />
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #7C3AED;
+      --accent: #EC4899;
+      --bg: #08080F;
+      --bg-card: #111120;
+      --text: #F1F0FF;
+      --text-muted: #9CA3AF;
+      --border: rgba(124,58,237,0.25);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .blog-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(8,8,15,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .blog-nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: #F1F0FF;
+      font-weight: 700; font-size: 0.95rem;
+    }
+    .blog-nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .nav-cta {
+      background: linear-gradient(135deg,#7C3AED,#EC4899);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .blog-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 104px 24px 80px;
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+    .blog-main { flex: 1; min-width: 0; }
+
+    .post-meta { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 16px; }
+    .post-title {
+      font-size: 2rem; font-weight: 900; line-height: 1.25;
+      margin-bottom: 28px; color: #F1F0FF;
+    }
+    .post-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin: 28px 0;
+    }
+
+    /* Article body typography */
+    .post-body { color: #D1D5DB; }
+    .post-body h2 {
+      font-size: 1.35rem; font-weight: 800; color: #F1F0FF;
+      margin: 36px 0 14px;
+    }
+    .post-body h3 {
+      font-size: 1.1rem; font-weight: 700; color: #E9D5FF;
+      margin: 28px 0 10px;
+    }
+    .post-body p { margin-bottom: 18px; }
+    .post-body ul, .post-body ol {
+      padding-left: 22px; margin-bottom: 18px;
+    }
+    .post-body li { margin-bottom: 6px; }
+    .post-body strong { color: #F1F0FF; }
+    .post-body a { color: #A78BFA; text-decoration: underline; }
+    .post-body a:hover { color: #C4B5FD; }
+    .post-body code {
+      background: rgba(124,58,237,0.15);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.88em;
+      color: #C4B5FD;
+    }
+    .post-body blockquote {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin: 24px 0;
+      color: #9CA3AF;
+      font-style: italic;
+    }
+    .post-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+    }
+    .post-body th {
+      background: rgba(124,58,237,0.15);
+      color: #C4B5FD;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-body td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #D1D5DB;
+    }
+
+    /* Mobile inline CTA */
+    .mobile-cta {
+      display: none;
+      background: #111120;
+      border: 1px solid rgba(124,58,237,0.35);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin: 32px 0;
+    }
+    .mobile-cta p {
+      font-size: 0.9rem; color: #C4B5FD; font-weight: 700; margin-bottom: 0;
+    }
+    .mobile-cta-btn {
+      display: block;
+      background: linear-gradient(135deg,#7C3AED,#EC4899);
+      color: #fff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .blog-wrap { padding: 80px 16px 60px; gap: 0; }
+      .post-title { font-size: 1.5rem; }
+      .mobile-cta { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="blog-nav">
+  <a href="/" class="blog-nav-logo">
+    <img src="/logo.png" alt="Ecom Tools Pro">
+    <span>Ecom Tools Pro</span>
+  </a>
+  <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="nav-cta">
+    Get Access →
+  </a>
+</nav>
+
+<div class="blog-wrap">
+  <article class="blog-main">
+    <p class="post-meta">
+      {formattedDate}
+      {updatedDate && ` · Cập nhật ${updatedDate.toLocaleDateString('vi-VN')}`}
+    </p>
+    <h1 class="post-title">{title}</h1>
+    <hr class="post-divider">
+
+    <div class="mobile-cta">
+      <p>25+ tools chỉ $29.99/tháng</p>
+      <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="mobile-cta-btn">
+        🚀 Dùng thử ngay →
+      </a>
+    </div>
+
+    <div class="post-body">
+      <slot />
+    </div>
+  </article>
+
+  <StickyCTA />
+</div>
+
+</body>
+</html>
