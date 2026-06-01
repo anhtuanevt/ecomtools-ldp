@@ -1,3 +1,725 @@
 ---
+import BaseHead from '../layouts/BaseHead.astro';
 ---
-<html><body><h1>placeholder</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <BaseHead />
+  <style is:global>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#7C3AED;--primary-light:#9D5CF6;--accent:#EC4899;
+  --gradient:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%);
+  --gradient-text:linear-gradient(135deg,#A78BFA 0%,#F472B6 100%);
+  --bg:#08080F;--bg-card:#111120;--bg-alt:#0E0E1C;
+  --text:#F1F0FF;--text-muted:#9CA3AF;
+  --border:rgba(124,58,237,0.25);--border-light:rgba(255,255,255,0.07);
+  --success:#10B981;--danger:#F87171;
+  --glow:0 0 40px rgba(124,58,237,0.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.grad{background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;font-weight:700;font-size:1rem;border-radius:12px;text-decoration:none;border:none;cursor:pointer;transition:all .3s;white-space:nowrap}
+.btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,.6)}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border-light)}
+.btn-outline:hover{border-color:var(--primary-light);background:rgba(124,58,237,.1)}
+.btn-pink{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;box-shadow:0 4px 20px rgba(236,72,153,.4)}
+.btn-pink:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(236,72,153,.6)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-light)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:36px;height:36px;border-radius:8px}
+.nav-logo span{font-size:1.05rem;font-weight:800;background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(124,58,237,.12) 0%,transparent 70%);pointer-events:none}
+.hero-wrap{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.4);border-radius:100px;padding:6px 16px;font-size:.85rem;font-weight:600;color:#C4B5FD;margin-bottom:24px}
+.hero h1{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:20px}
+.hero-sub{font-size:1.05rem;color:var(--text-muted);margin-bottom:28px;line-height:1.7}
+.price-row{display:flex;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.price-orig{font-size:1.4rem;color:var(--text-muted);text-decoration:line-through}
+.price-now{font-size:2.4rem;font-weight:900;background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.price-period{color:var(--text-muted);font-size:.95rem}
+.save-pill{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#34D399;padding:4px 12px;border-radius:100px;font-size:.8rem;font-weight:700}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.social-proof{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.proof-item{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--text-muted)}
+.stars{color:#FBBF24;letter-spacing:1px}
+
+/* SLIDESHOW */
+.slideshow{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--glow),0 40px 80px rgba(0,0,0,.5);aspect-ratio:16/9}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-value{width:100%;height:100%;background:linear-gradient(135deg,#0F0420 0%,#1A0535 50%,#0A0A1A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
+.slide-value h3{font-size:1.1rem;font-weight:800;margin-bottom:20px;background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
+.val-item{background:rgba(255,255,255,.06);border:1px solid var(--border-light);border-radius:10px;padding:10px}
+.val-item .vn{font-size:.7rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.val-item .vp{font-size:.85rem;font-weight:800;color:var(--danger)}
+.slide-nav{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.sdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s}
+.sdot.active{background:#fff;width:18px;border-radius:4px}
+.sbtn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:16px}
+.sbtn:hover{background:rgba(124,58,237,.6)}
+.sbtn.prev{left:12px}.sbtn.next{right:12px}
+
+/* TRUST BAR */
+.trust{background:var(--bg-alt);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);padding:18px 24px;text-align:center}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.trust span{font-size:.82rem;color:var(--text-muted);font-weight:500}
+.tpill{background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.25);padding:4px 13px;border-radius:100px;font-size:.78rem;font-weight:600;color:#C4B5FD}
+
+/* STATS */
+.stats{padding:72px 24px;background:var(--bg)}
+.stats-grid{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:16px;padding:28px 20px;text-align:center;transition:all .3s}
+.stat-card:hover{border-color:var(--primary);box-shadow:0 0 20px rgba(124,58,237,.2);transform:translateY(-4px)}
+.stat-val{font-size:2rem;font-weight:900;background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.stat-lbl{font-size:.82rem;color:var(--text-muted);font-weight:500}
+
+/* SECTION SHARED */
+section{padding:80px 24px}
+.container{max-width:1200px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-tag{display:inline-block;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#C4B5FD;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:5px 14px;border-radius:100px;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;line-height:1.2;margin-bottom:14px}
+.sec-head p{color:var(--text-muted);font-size:1rem;max-width:580px;margin:0 auto}
+
+/* TOOLS */
+#tools{background:var(--bg-alt)}
+.tools-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.tool-cat{background:var(--bg-card);border:1px solid var(--border-light);border-radius:20px;padding:26px;transition:border-color .3s}
+.tool-cat:hover{border-color:rgba(124,58,237,.4)}
+.cat-hd{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border-light)}
+.cat-ico{width:38px;height:38px;border-radius:10px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.cat-hd h3{font-size:.95rem;font-weight:700}
+.cat-val{margin-left:auto;font-size:.75rem;color:var(--danger);font-weight:700;background:rgba(248,113,113,.1);padding:3px 10px;border-radius:100px;white-space:nowrap}
+.tool-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.tool-row:last-child{border-bottom:none}
+.tool-nm{display:flex;align-items:center;gap:8px}
+.tck{width:17px;height:17px;background:rgba(16,185,129,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--success);font-size:9px;flex-shrink:0}
+.tool-nm span{font-size:.88rem;font-weight:600}
+.tool-p{font-size:.82rem;font-weight:700;color:var(--danger);white-space:nowrap}
+.tool-p.green{color:var(--success)}
+
+/* COMPARISON */
+#comparison{background:var(--bg)}
+.cmp-table{max-width:780px;margin:0 auto;background:var(--bg-card);border-radius:20px;overflow:hidden;border:1px solid var(--border-light)}
+.cmp-hd{display:grid;grid-template-columns:2fr 1fr 1fr;background:rgba(124,58,237,.1);padding:14px 24px;border-bottom:1px solid var(--border-light)}
+.cmp-hd div{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)}
+.cmp-hd .oc{color:#C4B5FD;text-align:center}.cmp-hd .tc{text-align:center}
+.cmp-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center}
+.cmp-row:hover{background:rgba(255,255,255,.02)}
+.cmp-row .nm{font-size:.88rem;font-weight:600}
+.cmp-row .op{text-align:center;font-size:.83rem;color:var(--success);font-weight:700}
+.cmp-row .tp{text-align:center;font-size:.83rem;color:var(--danger);font-weight:700}
+.cmp-tot{display:grid;grid-template-columns:2fr 1fr 1fr;padding:16px 24px;background:rgba(124,58,237,.08);border-top:2px solid var(--border)}
+.cmp-tot .lbl{font-size:.88rem;font-weight:800}
+.cmp-tot .ot{text-align:center;font-size:1.05rem;font-weight:900;color:var(--success)}
+.cmp-tot .tt{text-align:center;font-size:1.05rem;font-weight:900;color:var(--danger)}
+
+/* HOW IT WORKS */
+#how{background:var(--bg-alt)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:52px}
+.step{background:var(--bg-card);border:1px solid var(--border-light);border-radius:20px;padding:32px 22px;text-align:center;position:relative;transition:all .3s}
+.step:hover{border-color:var(--primary);transform:translateY(-6px);box-shadow:0 16px 40px rgba(124,58,237,.2)}
+.step-num{position:absolute;top:-13px;left:22px;background:var(--gradient);color:#fff;font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:100px}
+.step-ico{font-size:2.2rem;margin-bottom:14px;display:block}
+.step h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.88rem;color:var(--text-muted);line-height:1.65}
+.hiw-img{max-width:680px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--glow)}
+.hiw-img img{width:100%;height:auto;display:block}
+
+/* TESTIMONIALS */
+#reviews{background:var(--bg)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:20px;padding:26px;transition:all .3s}
+.rev-card:hover{border-color:rgba(124,58,237,.4);transform:translateY(-4px)}
+.rev-stars{color:#FBBF24;font-size:.95rem;margin-bottom:14px;letter-spacing:2px}
+.rev-text{font-size:.9rem;line-height:1.7;color:var(--text);margin-bottom:18px;font-style:italic}
+.rev-auth{display:flex;align-items:center;gap:11px}
+.rev-av{width:38px;height:38px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0}
+.rev-name{font-size:.88rem;font-weight:700}
+.rev-handle{font-size:.78rem;color:var(--text-muted)}
+
+/* PRICING */
+#pricing{background:var(--bg-alt)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:980px;margin:0 auto}
+.plan{background:var(--bg-card);border:1px solid var(--border-light);border-radius:24px;padding:34px 26px;position:relative;transition:all .3s}
+.plan:hover{transform:translateY(-6px)}
+.plan.featured{border-color:var(--primary);box-shadow:0 0 40px rgba(124,58,237,.25)}
+.plan.lifetime{border-color:rgba(236,72,153,.4);background:linear-gradient(135deg,rgba(124,58,237,.05) 0%,rgba(236,72,153,.05) 100%)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gradient);color:#fff;font-size:.72rem;font-weight:800;padding:5px 15px;border-radius:100px;white-space:nowrap}
+.plan-badge.pink-badge{background:linear-gradient(135deg,#7C3AED,#EC4899)}
+.pname{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:10px}
+.pprice{font-size:2.8rem;font-weight:900;line-height:1;margin-bottom:4px}
+.pprice sup{font-size:1.3rem;vertical-align:top;margin-top:7px;display:inline-block}
+.pprice.pink-price{background:linear-gradient(135deg,#A78BFA,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pprice.pink-price sup{-webkit-text-fill-color:transparent}
+.pper{font-size:.82rem;color:var(--text-muted);margin-bottom:24px}
+.pval{font-size:.75rem;color:var(--success);background:rgba(16,185,129,.1);padding:3px 10px;border-radius:100px;margin-left:6px}
+.pfeats{list-style:none;margin-bottom:26px;display:flex;flex-direction:column;gap:11px}
+.pfeats li{display:flex;align-items:flex-start;gap:9px;font-size:.88rem}
+.pfeats .ok{color:var(--success);font-weight:700;flex-shrink:0}
+.pfeats .no{color:var(--text-muted);font-weight:700;flex-shrink:0}
+.pcta{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .3s}
+.pcta-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4)}
+.pcta-primary:hover{box-shadow:0 8px 30px rgba(124,58,237,.6);transform:translateY(-2px)}
+.pcta-outline{border:1.5px solid var(--border-light);color:var(--text-muted)}
+.pcta-outline:hover{border-color:var(--primary-light);color:var(--text)}
+.pcta-pink{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;box-shadow:0 4px 20px rgba(236,72,153,.4)}
+.pcta-pink:hover{box-shadow:0 8px 30px rgba(236,72,153,.6);transform:translateY(-2px)}
+
+/* FAQ */
+#faq{background:var(--bg)}
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
+.faq-item{background:var(--bg-card);border:1px solid var(--border-light);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:rgba(124,58,237,.4)}
+.faq-q{padding:19px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.faq-q h4{font-size:.92rem;font-weight:600}
+.faq-ico{width:24px;height:24px;border-radius:50%;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;color:#C4B5FD;font-size:14px;flex-shrink:0;transition:transform .3s,background .3s}
+.faq-item.open .faq-ico{transform:rotate(45deg);background:rgba(124,58,237,.3)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-ans-in{padding:0 22px 18px;font-size:.88rem;color:var(--text-muted);line-height:1.7}
+.faq-item.open .faq-ans{max-height:250px}
+
+/* FINAL CTA */
+.fcta{padding:96px 24px;text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.15) 0%,rgba(236,72,153,.1) 100%);border-top:1px solid var(--border-light);position:relative;overflow:hidden}
+.fcta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(124,58,237,.1) 0%,transparent 70%)}
+.fcta-inner{position:relative;max-width:680px;margin:0 auto}
+.fcta h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:900;margin-bottom:14px;line-height:1.2}
+.fcta p{color:var(--text-muted);font-size:1.05rem;margin-bottom:32px}
+.cta-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--bg-card);border-top:1px solid var(--border-light);padding:36px 24px}
+.foot-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.foot-links{display:flex;gap:22px;list-style:none}
+.foot-links a{color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:color .2s}
+.foot-links a:hover{color:var(--text)}
+.foot-copy{color:var(--text-muted);font-size:.8rem}
+
+/* RESPONSIVE — 900px tablet */
+@media(max-width:900px){
+  .hero-wrap{grid-template-columns:1fr;text-align:center}
+  .hero-ctas,.social-proof,.price-row{justify-content:center}
+  .nav-links{display:none}
+  nav{padding:14px 16px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .tools-cats{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  section{padding:60px 20px}
+  .stats{padding:52px 20px}
+  .trust-inner{gap:8px}
+  .foot-in{flex-direction:column;align-items:flex-start;gap:16px}
+  .foot-links{flex-wrap:wrap;gap:14px}
+}
+
+/* RESPONSIVE — 600px mobile */
+@media(max-width:600px){
+  nav{padding:12px 16px}
+  nav .btn{display:none}
+  .hero{padding:90px 16px 52px}
+  .hero h1{font-size:1.9rem}
+  .hero-sub{font-size:.95rem}
+  .hero-badge{font-size:.78rem;padding:5px 12px;flex-wrap:wrap;justify-content:center;text-align:center}
+  .price-now{font-size:2rem}
+  .btn{width:100%;justify-content:center}
+  .hero-ctas{flex-direction:column}
+  .cta-group{flex-direction:column;align-items:center}
+  .social-proof{gap:12px}
+  .proof-item{font-size:.82rem}
+  section{padding:48px 16px}
+  .stats{padding:40px 16px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .stat-val{font-size:1.6rem}
+  .trust-inner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:0 4px}
+  .tpill{flex-shrink:0}
+  .trust{overflow:hidden}
+  .sec-head{margin-bottom:36px}
+  .sec-head h2{font-size:1.55rem}
+  .tools-cats{gap:14px}
+  .tool-cat{padding:20px 16px}
+  .cat-hd{flex-wrap:wrap;gap:8px}
+  .cat-val{margin-left:0}
+  .cmp-hd,.cmp-row,.cmp-tot{grid-template-columns:1.5fr 1fr 1fr;padding:10px 12px;font-size:.78rem}
+  .cmp-tot .ot,.cmp-tot .tt{font-size:.9rem}
+  .steps{gap:20px}
+  .step{padding:28px 18px}
+  .step-ico{font-size:1.9rem}
+  .reviews-grid{gap:14px}
+  .rev-card{padding:20px 16px}
+  .pricing-grid{max-width:100%}
+  .plan{padding:28px 20px}
+  .pprice{font-size:2.3rem}
+  .faq-q h4{font-size:.88rem}
+  .fcta{padding:64px 16px}
+  .fcta h2{font-size:1.7rem}
+  .foot-in{padding:0}
+  .foot-links{gap:12px}
+  .foot-copy{font-size:.75rem}
+}
+
+/* RESPONSIVE — 375px small mobile */
+@media(max-width:375px){
+  .hero h1{font-size:1.65rem}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-val{font-size:1.4rem}
+  .stat-lbl{font-size:.75rem}
+  .cmp-hd,.cmp-row,.cmp-tot{grid-template-columns:1.3fr 1fr 1fr;padding:8px 10px;font-size:.72rem}
+  .plan-badge,.pink-badge{font-size:.65rem;padding:4px 10px}
+}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="https://whop.com/ecom-tools-pro?a=frontaccent" target="_blank" class="nav-logo">
+    <img src="/logo.png" alt="Ecom Tools Pro">
+    <span>Ecom Tools Pro</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="btn btn-primary" style="padding:10px 20px;font-size:.88rem">Get Access →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-wrap">
+    <div>
+      <div class="hero-badge">⚡ Trusted by 7,306+ ecom entrepreneurs · <span style="color:#F87171;font-weight:800">49 spots left</span></div>
+      <h1><span class="grad">One Subscription</span> to Replace Them All</h1>
+      <p class="hero-sub">Stop paying $2,000+/month for individual tools. Get PIPIADS, ChatGPT Plus, ElevenLabs, CapCut Pro, Canva & 20+ more — all in one subscription with instant access.</p>
+      <div class="price-row">
+        <span class="price-orig">$50/mo</span>
+        <span class="price-now">$29.99</span>
+        <span class="price-period">/month</span>
+        <span class="save-pill">Save 40%</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="btn btn-primary">🚀 Start Monthly — $29.99/mo</a>
+        <a href="https://whop.com/ecom-tools-pro/ecom-tools-lifetime/?a=frontaccent" target="_blank" class="btn btn-outline">💎 Lifetime — $499 once</a>
+      </div>
+      <div class="social-proof">
+        <div class="proof-item"><span class="stars">★★★★★</span><span>4.9/5 (176 reviews)</span></div>
+        <div class="proof-item"><span>👥</span><span>7,306+ members</span></div>
+        <div class="proof-item"><span>⚡</span><span>Instant access</span></div>
+      </div>
+    </div>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow" id="ss">
+      <div class="slide active"><img src="/slide-1.jpg" alt="Ecom Tools"></div>
+      <div class="slide"><img src="/slide-2.jpg" alt="Best Investment in Your WiFi Money Journey"></div>
+      <div class="slide">
+        <div class="slide-value">
+          <h3>$2,000+/mo Value — All Included</h3>
+          <div class="val-grid">
+            <div class="val-item"><div class="vn">PIPIADS</div><div class="vp">$279/mo</div></div>
+            <div class="val-item"><div class="vn">ElevenLabs</div><div class="vp">$250/mo</div></div>
+            <div class="val-item"><div class="vn">SHOPHUNTER</div><div class="vp">$250/mo</div></div>
+            <div class="val-item"><div class="vn">Gemini Ultra</div><div class="vp">$250/mo</div></div>
+            <div class="val-item"><div class="vn">ChatGPT Plus</div><div class="vp">$30/mo</div></div>
+            <div class="val-item"><div class="vn">CapCut Pro</div><div class="vp">$21/mo</div></div>
+          </div>
+        </div>
+      </div>
+      <button class="sbtn prev" onclick="chSlide(-1)">&#8249;</button>
+      <button class="sbtn next" onclick="chSlide(1)">&#8250;</button>
+      <div class="slide-nav">
+        <div class="sdot active" onclick="goSlide(0)"></div>
+        <div class="sdot" onclick="goSlide(1)"></div>
+        <div class="sdot" onclick="goSlide(2)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    <span>⚡ Includes access to:</span>
+    <span class="tpill">PIPIADS</span>
+    <span class="tpill">ChatGPT Plus</span>
+    <span class="tpill">ElevenLabs</span>
+    <span class="tpill">Canva Pro</span>
+    <span class="tpill">CapCut Pro</span>
+    <span class="tpill">Gemini Ultra</span>
+    <span class="tpill">Google VEO 3</span>
+    <span class="tpill">+ 18 More</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val">7,306+</div><div class="stat-lbl">Members Joined</div></div>
+    <div class="stat-card"><div class="stat-val">$2,000+</div><div class="stat-lbl">Monthly Value</div></div>
+    <div class="stat-card"><div class="stat-val">4.9★</div><div class="stat-lbl">176 Verified Reviews</div></div>
+    <div class="stat-card"><div class="stat-val">25+</div><div class="stat-lbl">Premium Tools</div></div>
+  </div>
+</div>
+
+<!-- TOOLS GRID -->
+<section id="tools">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">What's Included</span>
+      <h2>25+ Premium Tools, <span class="grad">One Subscription</span></h2>
+      <p>Everything you need to find winning products, create ads, and scale — no juggling multiple subscriptions.</p>
+    </div>
+    <div class="tools-cats">
+      <!-- Product Research -->
+      <div class="tool-cat">
+        <div class="cat-hd">
+          <div class="cat-ico">🔍</div>
+          <h3>Product Research</h3>
+          <div class="cat-val">~$1,076/mo value</div>
+        </div>
+        <div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>PIPIADS</span></div><span class="tool-p">$279/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>SHOPHUNTER</span></div><span class="tool-p">$250/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>FUTURELIB</span></div><span class="tool-p">$250/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>FOREPLAY</span></div><span class="tool-p">$99/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>KALODATA</span></div><span class="tool-p">$90/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>DROPSHIP.IO</span></div><span class="tool-p">$79/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>NICHESCRAPER</span></div><span class="tool-p">$29/mo</span></div>
+        </div>
+      </div>
+      <!-- AI & Automation -->
+      <div class="tool-cat">
+        <div class="cat-hd">
+          <div class="cat-ico">🤖</div>
+          <h3>AI & Automation</h3>
+          <div class="cat-val">~$1,098/mo value</div>
+        </div>
+        <div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>ElevenLabs</span></div><span class="tool-p">$250/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Gemini Ultra</span></div><span class="tool-p">$250/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Google VEO 3</span></div><span class="tool-p">$250/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Nano Banana</span></div><span class="tool-p">$250/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>ChatGPT Plus</span></div><span class="tool-p">$30/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>PICLUMEN AI</span></div><span class="tool-p">$40/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Claude AI</span></div><span class="tool-p">$28/mo</span></div>
+        </div>
+      </div>
+      <!-- Design & Video -->
+      <div class="tool-cat">
+        <div class="cat-hd">
+          <div class="cat-ico">🎨</div>
+          <h3>Design & Video</h3>
+          <div class="cat-val">~$113/mo value</div>
+        </div>
+        <div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Captions AI</span></div><span class="tool-p">$69/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>CapCut Pro</span></div><span class="tool-p">$21/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Canva Pro</span></div><span class="tool-p">$13/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Brain.fm</span></div><span class="tool-p">$10/mo</span></div>
+        </div>
+      </div>
+      <!-- Resources & Extras -->
+      <div class="tool-cat">
+        <div class="cat-hd">
+          <div class="cat-ico">📚</div>
+          <h3>Resources & Extras</h3>
+          <div class="cat-val">$1,000+ value</div>
+        </div>
+        <div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>141+ Shopify Themes</span></div><span class="tool-p">$1,000 value</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>AdWorld Conference Pro</span></div><span class="tool-p">$59/mo</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>EU Supplier List</span></div><span class="tool-p green">Exclusive</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Templates & Checklists</span></div><span class="tool-p green">Exclusive</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Video Guides (Every Tool)</span></div><span class="tool-p green">Included</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>Weekly Giveaways</span></div><span class="tool-p green">Bonus</span></div>
+          <div class="tool-row"><div class="tool-nm"><div class="tck">✓</div><span>24/7 Discord Support</span></div><span class="tool-p green">Always On</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Price Comparison</span>
+      <h2>Ecom Tools Pro vs <span class="grad">Buying Separately</span></h2>
+      <p>See exactly how much you save bundling everything into one subscription.</p>
+    </div>
+    <div class="cmp-table">
+      <div class="cmp-hd"><div>Tool</div><div class="oc">Ecom Tools Pro</div><div class="tc">Buy Separately</div></div>
+      <div class="cmp-row"><div class="nm">PIPIADS</div><div class="op">✓ Included</div><div class="tp">$279/mo</div></div>
+      <div class="cmp-row"><div class="nm">ElevenLabs</div><div class="op">✓ Included</div><div class="tp">$250/mo</div></div>
+      <div class="cmp-row"><div class="nm">SHOPHUNTER</div><div class="op">✓ Included</div><div class="tp">$250/mo</div></div>
+      <div class="cmp-row"><div class="nm">Gemini Ultra</div><div class="op">✓ Included</div><div class="tp">$250/mo</div></div>
+      <div class="cmp-row"><div class="nm">FOREPLAY</div><div class="op">✓ Included</div><div class="tp">$99/mo</div></div>
+      <div class="cmp-row"><div class="nm">KALODATA</div><div class="op">✓ Included</div><div class="tp">$90/mo</div></div>
+      <div class="cmp-row"><div class="nm">DROPSHIP.IO</div><div class="op">✓ Included</div><div class="tp">$79/mo</div></div>
+      <div class="cmp-row"><div class="nm">Captions AI</div><div class="op">✓ Included</div><div class="tp">$69/mo</div></div>
+      <div class="cmp-row"><div class="nm">AdWorld Conference</div><div class="op">✓ Included</div><div class="tp">$59/mo</div></div>
+      <div class="cmp-row"><div class="nm">PICLUMEN AI</div><div class="op">✓ Included</div><div class="tp">$40/mo</div></div>
+      <div class="cmp-row"><div class="nm">ChatGPT Plus</div><div class="op">✓ Included</div><div class="tp">$30/mo</div></div>
+      <div class="cmp-row"><div class="nm">NICHESCRAPER</div><div class="op">✓ Included</div><div class="tp">$29/mo</div></div>
+      <div class="cmp-row"><div class="nm">Claude AI</div><div class="op">✓ Included</div><div class="tp">$28/mo</div></div>
+      <div class="cmp-row"><div class="nm">CapCut Pro</div><div class="op">✓ Included</div><div class="tp">$21/mo</div></div>
+      <div class="cmp-row"><div class="nm">Canva Pro</div><div class="op">✓ Included</div><div class="tp">$13/mo</div></div>
+      <div class="cmp-row"><div class="nm">Brain.fm</div><div class="op">✓ Included</div><div class="tp">$10/mo</div></div>
+      <div class="cmp-tot"><div class="lbl">Total (16 tools shown)</div><div class="ot">$29.99/mo</div><div class="tt">$1,596/mo</div></div>
+    </div>
+    <p style="text-align:center;margin-top:16px;color:var(--text-muted);font-size:.85rem">*Plus 9+ more tools not shown above. Total value exceeds $2,000/month.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Getting Started</span>
+      <h2>Up & Running in <span class="grad">Under 5 Minutes</span></h2>
+      <p>No technical skills needed. Access 25+ premium tools instantly after joining.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <span class="step-ico">🎟️</span>
+        <h3>Subscribe & Join Discord</h3>
+        <p>Sign up on Whop and get instant access to the private Ecom Tools Discord community where everything lives.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <span class="step-ico">🌐</span>
+        <h3>Install the Private Browser</h3>
+        <p>Download the custom private browser — no individual logins, no passwords. Tools come with pre-loaded premium credits, ready to use instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <span class="step-ico">⚡</span>
+        <h3>Launch Any Tool Instantly</h3>
+        <p>Select from 25+ tools and start immediately. Video guides are included for every single tool so you're never stuck.</p>
+      </div>
+    </div>
+    <div class="hiw-img">
+      <img src="/slide-2.jpg" alt="The Best Investment in Your WiFi Money Journey">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Real Reviews</span>
+      <h2>Loved by <span class="grad">Thousands of Sellers</span></h2>
+      <p>4.9 stars across 176 verified reviews on Whop.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"The variety of tools available here on ecom-tools is unbelievable & no other tool provider is giving such fine services & customer support."</p>
+        <div class="rev-auth"><div class="rev-av">ZK</div><div><div class="rev-name">Zain Khan</div><div class="rev-handle">Verified Ecom Tools Member</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Great selection of tools and fastest support I have ever seen. This is hands down the best investment I've made for my dropshipping business."</p>
+        <div class="rev-auth"><div class="rev-av">S</div><div><div class="rev-name">Somira</div><div class="rev-handle">Verified Ecom Tools Member</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Doing a <strong style="color:#A78BFA">$1k day on the 3rd day of a product test</strong>, thanks to ecom tools! The product research tools alone paid for themselves 10x over."</p>
+        <div class="rev-auth"><div class="rev-av">NH</div><div><div class="rev-name">Nathan Hernandez</div><div class="rev-handle">Verified Ecom Tools Member</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Choose Your Plan</span>
+      <h2>Start Saving <span class="grad">Today</span></h2>
+      <p>No contracts, no hidden fees. Cancel anytime on the monthly plan.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Free -->
+      <div class="plan">
+        <div class="pname">Free Access</div>
+        <div class="pprice"><sup>$</sup>0</div>
+        <div class="pper">forever free · limited tools</div>
+        <ul class="pfeats">
+          <li><span class="ok">✓</span> Limited tool access</li>
+          <li><span class="ok">✓</span> Community access</li>
+          <li><span class="ok">✓</span> Basic resources</li>
+          <li><span class="no">✗</span> <span style="color:var(--text-muted)">Full 25+ tool suite</span></li>
+          <li><span class="no">✗</span> <span style="color:var(--text-muted)">Private browser</span></li>
+          <li><span class="no">✗</span> <span style="color:var(--text-muted)">Priority support</span></li>
+        </ul>
+        <a href="https://whop.com/ecom-tools-pro?a=frontaccent" target="_blank" class="pcta pcta-outline">Join Free</a>
+      </div>
+      <!-- Monthly FEATURED -->
+      <div class="plan featured">
+        <div class="plan-badge">⭐ Most Popular — 1,478 subscribers</div>
+        <div class="pname">Pro Monthly</div>
+        <div class="pprice"><sup>$</sup>29.99 <span class="pval">was $50</span></div>
+        <div class="pper">per month · cancel anytime</div>
+        <ul class="pfeats">
+          <li><span class="ok">✓</span> All 25+ premium tools</li>
+          <li><span class="ok">✓</span> Private browser access</li>
+          <li><span class="ok">✓</span> Private Discord community</li>
+          <li><span class="ok">✓</span> 24/7 priority support</li>
+          <li><span class="ok">✓</span> Video guides for every tool</li>
+          <li><span class="ok">✓</span> Weekly giveaways</li>
+        </ul>
+        <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="pcta pcta-primary">Get Monthly Access →</a>
+      </div>
+      <!-- Lifetime -->
+      <div class="plan lifetime">
+        <div class="plan-badge pink-badge">💎 Best Value — Pay Once</div>
+        <div class="pname">Pro Lifetime</div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px">
+          <span style="font-size:1rem;color:var(--text-muted);text-decoration:line-through">$2,999</span>
+          <div class="pprice pink-price" style="margin-bottom:0"><sup>$</sup>499</div>
+        </div>
+        <div class="pper">one-time · save $2,500 vs original price</div>
+        <ul class="pfeats">
+          <li><span class="ok">✓</span> Everything in Pro Monthly</li>
+          <li><span class="ok">✓</span> Pay once, access forever</li>
+          <li><span class="ok">✓</span> All future tool updates</li>
+          <li><span class="ok">✓</span> Priority support forever</li>
+          <li><span class="ok">✓</span> Break-even in 17 months</li>
+          <li><span class="ok">✓</span> Save $2,500 vs original price</li>
+        </ul>
+        <a href="https://whop.com/ecom-tools-pro/ecom-tools-lifetime/?a=frontaccent" target="_blank" class="pcta pcta-pink">Get Lifetime Access →</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:22px;color:var(--text-muted);font-size:.82rem">Also available: Quarterly ($69.99 / 3 months) · 6-Month ($129.99 / 6 months)</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">FAQ</span>
+      <h2>Frequently Asked <span class="grad">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h4>What exactly is included in Ecom Tools Pro?</h4><div class="faq-ico">+</div></div>
+        <div class="faq-ans"><div class="faq-ans-in">You get access to 25+ premium tools including PIPIADS, KALODATA, SHOPHUNTER, ChatGPT Plus, ElevenLabs, Gemini Ultra, Google VEO 3, CapCut Pro, Canva Pro, Captions AI, and more. Plus exclusive resources: 141+ Shopify themes, EU supplier list, templates, checklists, and 24/7 Discord support.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h4>How do I access the tools after joining?</h4><div class="faq-ico">+</div></div>
+        <div class="faq-ans"><div class="faq-ans-in">After subscribing on Whop, you'll receive access to the private Discord community. From there, download the custom private browser — it's pre-configured so you can access all tools instantly without individual logins or passwords. Video guides walk you through everything step by step.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h4>Is there a free tier to try before paying?</h4><div class="faq-ico">+</div></div>
+        <div class="faq-ans"><div class="faq-ans-in">Yes — there's a free access tier that gives you limited tools and community access so you can explore before committing to Pro. Upgrade anytime from your Whop dashboard when you're ready for the full suite.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h4>Can I cancel my monthly subscription anytime?</h4><div class="faq-ico">+</div></div>
+        <div class="faq-ans"><div class="faq-ans-in">Absolutely. Cancel anytime directly from your Whop account — no long-term commitments, no cancellation fees. You retain access until the end of your current billing period.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h4>What's the difference between Monthly and Lifetime?</h4><div class="faq-ico">+</div></div>
+        <div class="faq-ans"><div class="faq-ans-in">Both include identical tools and features. Monthly is $29.99/month (flexible, cancel anytime). Lifetime is $499 once — you break even after 17 months and save thousands afterward. For serious long-term sellers, Lifetime is the smarter investment.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><h4>Is this suitable for complete beginners?</h4><div class="faq-ico">+</div></div>
+        <div class="faq-ans"><div class="faq-ans-in">100%. Ecom Tools Pro is built for everyone from complete beginners to experienced sellers. Every tool comes with video guides, and the community provides 24/7 support. Many members had zero prior ecommerce experience when they joined.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="fcta">
+  <div class="fcta-inner">
+    <h2>Start Your <span class="grad">WiFi Money Journey</span> Today</h2>
+    <p>Join 7,306+ ecom entrepreneurs accessing 25+ premium tools for just $29.99/month. The best investment you'll make this year.</p>
+    <div class="cta-group">
+      <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="btn btn-primary">🚀 Get Monthly Access — $29.99/mo</a>
+      <a href="https://whop.com/ecom-tools-pro/ecom-tools-lifetime/?a=frontaccent" target="_blank" class="btn btn-outline">💎 Get Lifetime — $499</a>
+    </div>
+    <p style="margin-top:16px;font-size:.82rem;color:var(--text-muted)">⭐ 4.9/5 stars · 176 verified reviews · Cancel anytime</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <a href="https://whop.com/ecom-tools-pro?a=frontaccent" target="_blank" class="nav-logo">
+      <img src="/logo.png" alt="Ecom Tools Pro" style="width:28px;height:28px;border-radius:6px">
+      <span style="font-size:.9rem">Ecom Tools Pro</span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://whop.com/ecom-tools-pro?a=frontaccent" target="_blank">Join on Whop</a></li>
+    </ul>
+    <p class="foot-copy">© 2026 Ecom Tools Pro. Affiliate disclosure: links may earn commission.</p>
+  </div>
+</footer>
+
+<script is:inline>
+let cur=0,timer;
+const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.sdot');
+function goSlide(n){slides[cur].classList.remove('active');dots[cur].classList.remove('active');cur=(n+slides.length)%slides.length;slides[cur].classList.add('active');dots[cur].classList.add('active')}
+function chSlide(d){clearInterval(timer);goSlide(cur+d);startTimer()}
+function startTimer(){timer=setInterval(()=>goSlide(cur+1),3500)}
+startTimer();
+const ss=document.getElementById('ss');
+if(ss){ss.addEventListener('mouseenter',()=>clearInterval(timer));ss.addEventListener('mouseleave',startTimer)}
+
+function toggleFaq(el){
+  const item=el.parentElement,open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.background=window.scrollY>50?'rgba(8,8,15,.97)':'rgba(8,8,15,.85)'
+});
+
+/* ── GA4 + Google Ads: CTA click tracking ── */
+document.querySelectorAll('a[href*="whop.com"]').forEach(function(link){
+  link.addEventListener('click',function(){
+    var isLifetime = this.href.includes('lifetime');
+    var label = isLifetime ? 'lifetime' : 'monthly';
+
+    /* GA4 event — hiện trong Reports > Events */
+    gtag('event','cta_click',{
+      event_category: 'engagement',
+      event_label: label,
+      plan_type: label
+    });
+
+    /* Google Ads conversion — thay AW-XXXXXXXXXX/CONV_LABEL bằng snippet từ Google Ads */
+    gtag('event','conversion',{
+      send_to: 'AW-XXXXXXXXXX/CONV_LABEL'
+    });
+  });
+});
+</script>
+</body>
+</html>
