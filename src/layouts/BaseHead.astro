@@ -1,0 +1,28 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Ecom Tools Pro — 25+ Premium Tools for $29.99/mo',
+  description = 'Get instant access to 25+ premium ecommerce tools including PIPIADS, ChatGPT Plus, ElevenLabs, CapCut Pro, Canva & more — all for just $29.99/month.',
+} = Astro.props;
+---
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- GA4 + Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-080JJFTMSJ"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-080JJFTMSJ');
+  gtag('config', 'AW-XXXXXXXXXX');
+</script>
