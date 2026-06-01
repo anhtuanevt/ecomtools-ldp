@@ -1,0 +1,171 @@
+---
+---
+
+<aside class="sticky-cta">
+  <div class="scta-card">
+    <div class="scta-badge">🔥 Limited Offer</div>
+    <h3 class="scta-title">25+ Premium Tools</h3>
+    <div class="scta-price">
+      <span class="scta-amount">$29.99</span>
+      <span class="scta-period">/tháng</span>
+    </div>
+    <ul class="scta-list">
+      <li>✓ PIPIADS</li>
+      <li>✓ ChatGPT Plus</li>
+      <li>✓ ElevenLabs</li>
+      <li>✓ CapCut Pro</li>
+      <li>✓ Canva Pro</li>
+      <li>✓ 20+ tools khác</li>
+    </ul>
+    <a
+      href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent"
+      target="_blank"
+      class="scta-btn"
+      id="sctaBtn"
+    >
+      🚀 Dùng thử ngay →
+    </a>
+    <p class="scta-note">Hủy bất cứ lúc nào</p>
+  </div>
+</aside>
+
+<style>
+  .sticky-cta {
+    position: sticky;
+    top: 88px;
+    width: 260px;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .scta-card {
+    background: #111120;
+    border: 1px solid rgba(124,58,237,0.35);
+    border-radius: 16px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 0 30px rgba(124,58,237,0.15);
+  }
+
+  .scta-badge {
+    display: inline-block;
+    background: rgba(236,72,153,0.15);
+    border: 1px solid rgba(236,72,153,0.4);
+    color: #F9A8D4;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+
+  .scta-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #F1F0FF;
+    margin: 0;
+  }
+
+  .scta-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .scta-amount {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg,#A78BFA,#F472B6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .scta-period {
+    color: #9CA3AF;
+    font-size: 0.85rem;
+  }
+
+  .scta-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #C4B5FD;
+  }
+
+  .scta-btn {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg,#7C3AED,#EC4899);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 13px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    animation: glowPulse 2.8s ease-in-out infinite;
+    transition: transform 0.2s;
+  }
+
+  .scta-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .scta-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #6B7280;
+    margin: 0;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(124,58,237,0.4); }
+    50%       { box-shadow: 0 4px 40px rgba(236,72,153,0.7), 0 0 60px rgba(124,58,237,0.3); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%       { transform: translateX(-4px) rotate(-1deg); }
+    40%       { transform: translateX(4px) rotate(1deg); }
+    60%       { transform: translateX(-3px); }
+    80%       { transform: translateX(3px); }
+  }
+
+  .scta-btn.shaking {
+    animation: shake 0.5s ease, glowPulse 2.8s ease-in-out infinite;
+  }
+
+  @media (max-width: 768px) {
+    .sticky-cta { display: none; }
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    var btn = document.getElementById('sctaBtn');
+    if (!btn) return;
+
+    function triggerShake() {
+      btn.classList.add('shaking');
+      setTimeout(function() { btn.classList.remove('shaking'); }, 550);
+    }
+
+    setTimeout(function() {
+      triggerShake();
+      setInterval(triggerShake, 9000);
+    }, 3000);
+
+    btn.addEventListener('click', function() {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'cta_click', { event_category: 'blog_sidebar', plan_type: 'monthly' });
+        gtag('event', 'conversion', { send_to: 'AW-XXXXXXXXXX/CONV_LABEL' });
+      }
+    });
+  })();
+</script>
