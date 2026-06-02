@@ -2,17 +2,35 @@
 interface Props {
   title?: string;
   description?: string;
+  canonicalURL?: string;
 }
 const {
   title = 'Ecom Tools Pro — 25+ Premium Tools for $29.99/mo',
   description = 'Get instant access to 25+ premium ecommerce tools including PIPIADS, ChatGPT Plus, ElevenLabs, CapCut Pro, Canva & more — all for just $29.99/month.',
+  canonicalURL = Astro.url.href,
 } = Astro.props;
+const siteUrl = 'https://ecomtools.colecode.net';
 ---
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={canonicalURL}>
 <link rel="icon" type="image/png" href="/logo.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonicalURL}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={`${siteUrl}/logo.png`}>
+<meta property="og:site_name" content="Ecom Tools Pro">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={`${siteUrl}/logo.png`}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">

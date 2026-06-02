@@ -23,22 +23,36 @@ const posts = (await getCollection('blog')).sort(
     }
     .blog-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 14px 24px;
+      padding: 16px 24px;
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(8,8,15,0.92);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
     .blog-nav-logo {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 10px;
       text-decoration: none; color: #F1F0FF;
-      font-weight: 700; font-size: 0.95rem;
+      font-weight: 800; font-size: 1.05rem;
     }
-    .blog-nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .blog-nav-logo img { width: 36px; height: 36px; border-radius: 8px; }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      color: #9CA3AF; text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #F1F0FF; }
     .nav-cta {
       background: linear-gradient(135deg,#7C3AED,#EC4899);
-      color: #fff; padding: 8px 18px; border-radius: 8px;
-      font-weight: 700; font-size: 0.82rem; text-decoration: none;
+      color: #fff; padding: 10px 20px; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .blog-nav { padding: 14px 16px; }
     }
     .wrap {
       max-width: 720px; margin: 0 auto; padding: 104px 24px 80px;
@@ -73,6 +87,13 @@ const posts = (await getCollection('blog')).sort(
     <img src="/logo.png" alt="Ecom Tools Pro">
     <span>Ecom Tools Pro</span>
   </a>
+  <ul class="nav-links">
+    <li><a href="/#tools">Tools</a></li>
+    <li><a href="/#how">How It Works</a></li>
+    <li><a href="/#reviews">Reviews</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/blog" class="active">Blog</a></li>
+  </ul>
   <a href="https://whop.com/ecom-tools-pro/ecom-tools-pro?a=frontaccent" target="_blank" class="nav-cta">
     Get Access →
   </a>
